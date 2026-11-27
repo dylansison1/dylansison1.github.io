@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Who Am I Now? | Dylan Sison</title>
+  <meta name="description" content="Dylan Sison's Unit 1 project: Who am I now?">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Unit 1 Project &middot; Tacoma Community College</p>
+      <h1>Who am I now?</h1>
+      <p class="name">Dylan Sison</p>
+      <p class="tagline">Future software engineer and first-year student at TCC.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="intro">
+      <p>
+        Select a card to read more, or use <strong>Expand all</strong> to read everything at once.
+      </p>
+      <button type="button" class="toggle-all" aria-pressed="false">Expand all</button>
+    </section>
+
+    <div class="grid">
+      <!-- 1. Social identities -->
+      <article class="card" id="identities">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="identities-body">
+          <span class="num">01</span>
+          <span class="title">Social Identities</span>
+        </button>
+        <div class="card-body" id="identities-body" hidden>
+          <p>
+            I don't feel very connected to my social identities and I don't let them define who I am. Still, I'm starting to see that they have shaped my time at school more than I realized. Because I fit the norms schools are built around. I rarely had to notice my identities at all.
+          </p>
+        </div>
+      </article>
+
+      <!-- 2. Cultural capital -->
+      <article class="card" id="capital">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="capital-body">
+          <span class="num">02</span>
+          <span class="title">Cultural Capital</span>
+        </button>
+        <div class="card-body" id="capital-body" hidden>
+          <p>
+            In class we defined cultural capital as the non-financial assets people get from family and community like knowledge, language, and
+            experiences. U.S. schools usually reward one form of it which is the values and norms of
+            middle-class, white families.
+          </p>
+          <p>
+            I'm pretty much the example being described. The English I grew up with is what teachers have called "correct" and school expectations matched what I already knew.
+          </p>
+        </div>
+      </article>
+
+      <!-- 3. Interests & passions -->
+      <article class="card" id="interests">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="interests-body">
+          <span class="num">03</span>
+          <span class="title">Interests &amp; Passions</span>
+        </button>
+        <div class="card-body" id="interests-body" hidden>
+          <h3>Programming</h3>
+          <p>
+            I love programming. I like how I can just write something and have my computer do something custom (when it works). It's also what I want to do for a career. My goal is to become a software engineer so the thing I do for fun is the same thing I'm working toward. This website is a small example.
+          </p>
+          <h3>Lifting weights</h3>
+          <p>
+            I also like lifting weights. It's something I started a few years ago and have been able to be consistant since then (with a few minor set-backs).
+          </p>
+        </div>
+      </article>
+
+      <!-- 4. Why TCC -->
+      <article class="card" id="why-tcc">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="why-tcc-body">
+          <span class="num">04</span>
+          <span class="title">Why I Enrolled at TCC</span>
+        </button>
+        <div class="card-body" id="why-tcc-body" hidden>
+          <p>
+            I chose Tacoma Community College because of the Running Start program. It lines up with my goal of becoming a software engineer.
+          </p>
+          <h3>My plan</h3>
+          <ol class="path">
+            <li><strong>Now:</strong> Start at TCC</li>
+            <li><strong>Next:</strong> Earn my two-year degree.</li>
+            <li><strong>Then:</strong> Transfer to the University of Washington Tacoma.</li>
+            <li><strong>Goal:</strong> Become a software engineer.</li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- 5. Campus resource -->
+      <article class="card" id="resource">
+        <button type="button" class="card-head" aria-expanded="false" aria-controls="resource-body">
+          <span class="num">05</span>
+          <span class="title">Campus Resource: Advising</span>
+        </button>
+        <div class="card-body" id="resource-body" hidden>
+          <p>
+            The campus resource that stood out to me most is Advising. I came to TCC without really knowing what I need to do to get my degree, which classes to take, in what order, and how to make sure my credits transfer to UWT. I haven't met with them yet but I am planning on making schedualing a meeting soon. 
+          </p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Dylan Sison &middot; Tacoma Community College</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

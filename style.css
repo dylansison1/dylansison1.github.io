@@ -1,0 +1,305 @@
+/* ---------- Theme (TCC-inspired navy + teal; edit these to change colors) ---------- */
+:root {
+  --navy: #0b2a4a;
+  --navy-2: #12406b;
+  --accent: #0e8a7e;
+  --accent-soft: #e3f3f1;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #1c2430;
+  --muted: #5a6575;
+  --border: #e1e5eb;
+  --placeholder-bg: #fff4c2;
+  --placeholder-text: #6b5300;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(11, 42, 74, 0.06), 0 4px 16px rgba(11, 42, 74, 0.06);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1520;
+    --surface: #15202e;
+    --text: #e6ebf2;
+    --muted: #9aa6b6;
+    --border: #253447;
+    --accent: #2bb5a6;
+    --accent-soft: #143331;
+    --placeholder-bg: #4a3d00;
+    --placeholder-text: #ffe680;
+    color-scheme: dark;
+  }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+.wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding-inline: 20px;
+}
+
+h1, h2, h3 { line-height: 1.2; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: #fff;
+  padding-block: 72px 64px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #9fe3da;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  margin: 10px 0 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.tagline {
+  margin: 8px 0 0;
+  max-width: 560px;
+  color: #c9d6e6;
+}
+
+/* ---------- Intro ---------- */
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 40px 24px;
+}
+
+.intro p {
+  margin: 0;
+  max-width: 680px;
+  color: var(--muted);
+}
+
+.toggle-all {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toggle-all:hover,
+.toggle-all[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ---------- Card grid ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover { border-color: var(--accent); }
+
+.card.open {
+  grid-column: 1 / -1;
+  border-color: var(--accent);
+}
+
+.card-head {
+  all: unset;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "num  num     icon"
+    "title title  icon"
+    "sum  sum     sum";
+  row-gap: 6px;
+  width: 100%;
+  padding: 24px;
+  cursor: pointer;
+  border-top: 4px solid var(--accent);
+}
+
+.card-head:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.card-head::after {
+  content: "+";
+  grid-area: icon;
+  align-self: start;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.card.open .card-head::after { transform: rotate(45deg); }
+
+.num {
+  grid-area: num;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.title {
+  grid-area: title;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.summary {
+  grid-area: sum;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.card-body {
+  padding: 0 24px 24px;
+  max-width: 760px;
+}
+
+.card-body h3 {
+  margin: 24px 0 6px;
+  font-size: 1.05rem;
+  color: var(--accent);
+}
+
+.card-body p { margin: 0 0 14px; }
+
+/* Plan steps */
+.path {
+  list-style: none;
+  counter-reset: step;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.path li {
+  counter-increment: step;
+  position: relative;
+  padding: 10px 0 10px 44px;
+  border-left: 2px solid var(--border);
+  margin-left: 14px;
+}
+
+.path li::before {
+  content: counter(step);
+  position: absolute;
+  left: -15px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.path li:last-child { border-left-color: transparent; }
+
+/* Placeholder highlight, so unfinished spots are easy to find */
+.placeholder {
+  background: var(--placeholder-bg);
+  color: var(--placeholder-text);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+p.placeholder { padding: 12px 14px; }
+
+/* ---------- Closing ---------- */
+.closing {
+  margin-block: 48px 0;
+  padding: 32px;
+  background: var(--accent-soft);
+  border-left: 5px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.closing h2 {
+  margin: 0 0 12px;
+  font-size: 1.6rem;
+}
+
+.closing p {
+  margin: 0;
+  max-width: 760px;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  padding-block: 40px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 480px) {
+  .hero { padding-block: 48px 40px; }
+  .card-head { padding: 20px; }
+  .card-body { padding: 0 20px 20px; }
+  .closing { padding: 24px 20px; }
+}
+
+/* ---------- Print: show everything ---------- */
+@media print {
+  .toggle-all, .card-head::after { display: none; }
+  .card-body[hidden] { display: block !important; }
+  .card { break-inside: avoid; box-shadow: none; }
+  .hero { background: none; color: var(--text); padding-block: 0 16px; }
+  .tagline, .eyebrow { color: var(--muted); }
+}
